@@ -43,10 +43,13 @@
         document.getElementById('popup-sucesso').style.display = 'flex';
       }
     }
-    var phoneMask = IMask(
-      document.getElementById('whatsapp'),
-      { mask: '(00) 00000-0000' }
-    );
+    document.addEventListener('DOMContentLoaded', function () {
+      var phoneMask = IMask(
+        document.getElementById('whatsapp'),
+        { mask: '(00) 00000-0000' }
+      );
+      var dateMask = IMask(document.getElementById('nascimento'), { mask: '00/00/0000' });
+    });
   </script>
 
   <style>
@@ -133,6 +136,7 @@
       </p>
       <div class="w-10 h-[1px] bg-gold/40 mt-5"></div>
     </header>
+    
 
     <!-- LINKS SECTION -->
     <div class="space-y-4 flex-grow">
@@ -288,7 +292,7 @@
         <div>
           <label class="block text-xs font-semibold uppercase tracking-wider text-[#8DAA91] mb-1 ml-1">WhatsApp /
             Telefone</label>
-          <input type="tel" name="entry.1397370165" placeholder="(00) 00000-0000" required
+          <input type="tel" id="whatsapp" name="entry.1397370165" placeholder="(00) 00000-0000" required
             class="w-full px-4 py-3 rounded-2xl border-none ring-1 ring-[#E5EADF] focus:ring-2 focus:ring-[#8DAA91] bg-white/50 outline-none transition-all">
         </div>
 
